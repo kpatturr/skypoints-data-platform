@@ -1,0 +1,29 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Original source data
+data/raw/
+
+# Generated Delta tables
+data/lake/
+
+# Spark runtime files
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Application logs
+logs/
+*.log
+
+# Environment configuration
+.env
+
+# IDE settings
+.vscode/
+.idea/
