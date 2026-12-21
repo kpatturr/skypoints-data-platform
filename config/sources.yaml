@@ -1,0 +1,16 @@
+members:
+  - filename: AUS.csv
+    source_system: AUS_PROFILE
+    country: AUS
+
+  - filename: IND.csv
+    source_system: IND_PROFILE
+    country: IND
+
+  - filename: USA.csv
+    source_system: USA_PROFILE
+    country: USA
+
+redemptions:
+  - filename: redemptions.json
+    source_system: PARTNER_REDEMPTIONS
