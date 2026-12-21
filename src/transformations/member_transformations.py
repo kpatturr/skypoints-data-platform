@@ -227,7 +227,8 @@ def add_derived_columns(
 
 def transform_members(
     spark,
-    as_of_date
+    as_of_date,
+    batch_id=None
 ):
 
     config = load_source_config()
@@ -235,6 +236,12 @@ def transform_members(
     bronze_df = spark.table(
         "bronze.members_raw"
     )
+
+    if batch_id is not None:
+
+        bronze_df = bronze_df.filter(
+            F.col("batch_id") == batch_id
+        )
 
     sources = config["members"]
 
