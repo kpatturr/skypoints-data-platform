@@ -2,14 +2,42 @@ members:
   - filename: AUS.csv
     source_system: AUS_PROFILE
     country: AUS
+    date_format: yyyy-MM-dd
+
+    mapping:
+      member_id: Unique ID
+      member_name: Member Name
+      tier_code: Tier Type
+      dob: Date of Birth
+      enrollment_date: Date of Enrollment
+      last_flight_date: Date of Flight
 
   - filename: IND.csv
     source_system: IND_PROFILE
     country: IND
+    date_format: M/d/yyyy
+
+    mapping:
+      member_id: ID
+      member_name: Name
+      dob: DOB
+      tier_code: TierCode
+      enrollment_date: EnrollmentDate
+      last_flight_date: Flight Date
+      member_type: Individual or Corporate
 
   - filename: USA.csv
     source_system: USA_PROFILE
     country: USA
+    date_format: MMddyyyy
+    compact_date: true
+
+    mapping:
+      member_id: ID
+      member_name: Name
+      tier_code: TierCode
+      enrollment_date: EnrollmentDate
+      last_flight_date: FlightDate
 
 redemptions:
   - filename: redemptions.json
