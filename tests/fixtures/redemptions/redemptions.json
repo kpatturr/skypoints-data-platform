@@ -1,0 +1,41 @@
+{
+  "member_id": "SYN10001",
+  "feed_date": "20261220",
+  "redemptions": [
+    {
+      "txn_id": "TEST-RX1",
+      "txn_date": "20261219",
+      "partner": "TestPartner",
+      "miles_redeemed": 100,
+      "status": "COMPLETED"
+    },
+    {
+      "txn_id": "TEST-RX2",
+      "txn_date": "20261219",
+      "partner": "TestPartner",
+      "miles_redeemed": 50,
+      "status": "PENDING"
+    },
+    {
+      "txn_id": "TEST-RX3",
+      "txn_date": "20261219",
+      "partner": "TestPartner",
+      "miles_redeemed": -25,
+      "status": "COMPLETED"
+    },
+    {
+      "txn_id": "TEST-RX4",
+      "txn_date": "20261219",
+      "partner": "TestPartner",
+      "miles_redeemed": 20,
+      "status": "COMPLETED"
+    },
+    {
+      "txn_id": "TEST-RX4",
+      "txn_date": "20261219",
+      "partner": "TestPartner",
+      "miles_redeemed": 30,
+      "status": "COMPLETED"
+    }
+  ]
+} 

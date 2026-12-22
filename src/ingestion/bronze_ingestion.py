@@ -1,15 +1,32 @@
 import hashlib
 import yaml
+import os
+
+from pathlib import Path
 
 from pyspark.sql import functions as F
 
 from src.utils.spark_session import (
     PROJECT_ROOT,
-    LAKE_ROOT
+    get_lake_root
 )
 
 
 RAW_ROOT = PROJECT_ROOT / "data/raw"
+
+def get_raw_root():
+
+    configured_path = os.getenv(
+        "SKYPOINTS_RAW_ROOT"
+    )
+
+    if configured_path:
+
+        return Path(
+            configured_path
+        ).resolve()
+
+    return RAW_ROOT.resolve()
 
 CONFIG_PATH = (
     PROJECT_ROOT / "config/sources.yaml"
@@ -55,8 +72,8 @@ def write_to_delta(
 ):
 
     table_path = (
-        LAKE_ROOT
-        / table_name.replace(".", "/")
+    get_lake_root()
+    / table_name.replace(".", "/")
     )
 
     transaction_id = (
@@ -88,7 +105,9 @@ def ingest_members(spark, source):
     country = source["country"]
 
     path = (
-        RAW_ROOT / "members" / filename
+        get_raw_root()
+        / "members"
+        / filename
     )
 
     batch_id = generate_batch_id(
@@ -167,7 +186,7 @@ def ingest_redemptions(spark, source):
     )
 
     path = (
-        RAW_ROOT
+        get_raw_root()
         / "redemptions"
         / filename
     )

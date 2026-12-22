@@ -14,6 +14,20 @@ PROJECT_ROOT = (
 
 LAKE_ROOT = PROJECT_ROOT / "data/lake"
 
+def get_lake_root():
+
+    configured_path = os.getenv(
+        "SKYPOINTS_LAKE_ROOT"
+    )
+
+    if configured_path:
+
+        return Path(
+            configured_path
+        ).resolve()
+
+    return LAKE_ROOT.resolve()
+
 
 def create_spark_session(
     app_name="SkyPoints Data Platform"
@@ -23,7 +37,9 @@ def create_spark_session(
         sys.executable
     )
 
-    LAKE_ROOT.mkdir(
+    lake_root = get_lake_root()
+
+    lake_root.mkdir(
         parents=True,
         exist_ok=True
     )
@@ -53,9 +69,7 @@ def create_spark_session(
         )
         .config(
             "spark.sql.warehouse.dir",
-            str(
-                LAKE_ROOT / "_warehouse"
-            )
+            str(lake_root / "_warehouse")
         )
         .config(
             "spark.sql.shuffle.partitions",

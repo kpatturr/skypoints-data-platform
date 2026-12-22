@@ -1,6 +1,6 @@
 from src.utils.spark_session import (
     PROJECT_ROOT,
-    LAKE_ROOT
+    get_lake_root
 )
 
 
@@ -32,7 +32,7 @@ def execute_sql(spark, sql_text):
 
 def create_tables(spark):
 
-    lake_root = LAKE_ROOT.as_uri()
+    lake_root = get_lake_root().as_uri()
 
     schema_sql = (
         DDL_ROOT / "00_schemas.sql"

@@ -10,7 +10,7 @@ from delta.tables import DeltaTable
 
 from src.utils.spark_session import (
     create_spark_session,
-    LAKE_ROOT
+    get_lake_root
 )
 
 from src.utils.table_manager import (
@@ -59,7 +59,7 @@ def create_demo_tables(spark):
             table_path=table.replace(
                 ".", "/"
             ),
-            lake_root=LAKE_ROOT.as_uri()
+            lake_root=get_lake_root().as_uri()
         )
 
         execute_sql(
