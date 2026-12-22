@@ -368,8 +368,6 @@ per day.
 Production deployment considerations are documented
 in the architecture documentation.
 
-## Author
+### Author
 
-Krishna
-
-Data Engineering | Python | PySpark | Delta Lake
+Krishna Prasad Pattur Ramesh Kumar
