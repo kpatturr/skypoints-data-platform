@@ -41,3 +41,29 @@ The supplied redemption member ID does not match the available CSV member IDs. U
 ## Scalability
 
 The local implementation demonstrates scalable Spark transformations and incremental Delta Lake operations. Production throughput of billions of records per day requires distributed infrastructure and further performance testing.
+
+## Additional Implementation Boundaries
+
+The supplied CSV files are used as the primary
+input contract rather than the illustrative
+pipe-delimited layout in the assessment document.
+
+Member names are not treated as unique keys because
+the supplied data contains repeated names.
+
+Country migration is demonstrated using synthetic
+staging records with trusted global member IDs and
+source update timestamps.
+
+When upstream systems provide these fields,
+their column mappings must be added to
+config/sources.yaml.
+
+Repeated redemption transaction identifiers are
+rejected under the current ingestion contract.
+Transaction status updates would require an
+explicit update and ordering policy.
+
+Bronze preserves parsed CSV field values as JSON.
+Byte-for-byte source file archival would be handled
+by immutable landing storage in production.
